@@ -13,8 +13,37 @@ hyperparameter. Some cleaners are English-specific. You'll typically want to use
 '''
 
 import re
-from unidecode import unidecode
-from phonemizer import phonemize
+
+# unidecode and phonemizer are only needed by the English cleaners. Tolerate
+# their absence so a Korean-only install does not require espeak or the
+# accompanying Python packages. If an English cleaner is invoked without the
+# deps installed, a clear ImportError is raised at call time.
+try:
+    from unidecode import unidecode
+except ImportError:
+    def unidecode(*_a, **_kw):
+        raise ImportError(
+            "english_cleaners requires `unidecode`. `pip install unidecode`."
+        )
+
+try:
+    from phonemizer import phonemize
+except ImportError:
+    def phonemize(*_a, **_kw):
+        raise ImportError(
+            "english_cleaners2 requires `phonemizer` (and the espeak system "
+            "binary). `pip install phonemizer`."
+        )
+
+# Optional Korean cleaner. Imported here so that getattr(cleaners,
+# "korean_cleaners") in text/__init__.py resolves without a hard dependency
+# on g2pk for English-only setups: if g2pk isn't installed, the import is
+# skipped silently and asking for "korean_cleaners" will raise the usual
+# AttributeError.
+try:
+    from text.korean.cleaners import korean_cleaners  # noqa: F401
+except ImportError:
+    pass
 
 
 # Regular expression matching whitespace:

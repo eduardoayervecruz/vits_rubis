@@ -8,3 +8,10 @@ tensorboard==2.3.0
 torch==1.6.0
 torchvision==0.7.0
 Unidecode==1.1.1
+
+# Korean (optional). Install only if you intend to train on Korean text.
+# g2pk    -- grapheme-to-phoneme converter for Korean (Apache-2.0)
+# whisper -- used by autolabel.py for auto-transcribing wavs (MIT)
+# soundfile/librosa already cover audio I/O for resample.py.
+g2pk
+openai-whisper
